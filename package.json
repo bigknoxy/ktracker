@@ -26,13 +26,13 @@
     "@types/bcrypt": "^6.0.0",
     "@types/jsonwebtoken": "^9.0.10",
     "bcrypt": "^6.0.0",
-    "hono": "^4.13.7",
+    "hono": "^4.13.18",
     "jsonwebtoken": "^9.0.2",
     "prisma": "^6.19.3",
-    "zod": "^4.1.4"
+    "zod": "^4.6.7"
   },
   "overrides": {
-    "hono": ">=4.12.25",
-    "deepmerge-ts": ">=8.0.0"
+    "deepmerge-ts": ">=8.0.0",
+    "effect": "^3.22.1"
   }
 }
