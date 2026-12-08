@@ -31,7 +31,7 @@ jobs:
         run: bunx prisma generate --schema=backend/prisma/schema.prisma
 
       - name: Type check backend
-        run: bun x tsc --noEmit --skipLibCheck backend/**/*.ts index.ts
+        run: bun x tsc --noEmit -p tsconfig.json
 
       - name: Build frontend
         run: |
