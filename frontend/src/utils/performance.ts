@@ -123,7 +123,10 @@ export const bundleOptimizer = {
       return React.createElement(
         React.Suspense,
         { fallback: fallbackElement },
-        React.createElement(LazyComponent as any, props as any)
+        React.createElement(
+          LazyComponent as unknown as React.ComponentType<Record<string, unknown>>,
+          props as Record<string, unknown>
+        )
       );
     };
   },
@@ -198,7 +201,7 @@ export const memoryManager = {
     func: T,
     wait: number
   ): ((...args: Parameters<T>) => void) => {
-    let timeout: NodeJS.Timeout;
+    let timeout: ReturnType<typeof setTimeout>;
     return (...args: Parameters<T>) => {
       clearTimeout(timeout);
       timeout = setTimeout(() => func(...args), wait);
@@ -262,7 +265,7 @@ export const usePerformanceMonitoring = () => {
     performanceMetrics.measureMemoryUsage();
 
     // Monitor frame rate in development
-    if (process.env.NODE_ENV === 'development') {
+    if (import.meta.env.DEV) {
       performanceMetrics.measureFrameRate();
     }
   }, []);
