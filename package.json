@@ -27,7 +27,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "bcrypt": "^6.0.0",
     "hono": "^4.13.23",
-    "jsonwebtoken": "^9.0.2",
+    "jsonwebtoken": "^9.0.3",
     "prisma": "^6.19.3",
     "zod": "^4.6.7"
   },
